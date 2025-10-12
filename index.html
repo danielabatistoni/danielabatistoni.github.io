@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Linktree Pastel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(45deg, #f8d1dc, #c6e2e9, #d3f8e2, #fef6e4, #e0bbe4);
+      background-size: 400% 400%;
+      animation: gradientShift 20s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 400px;
+      /*animation: floaty 4s ease-in-out infinite; */
+      animation: ease-in-out infinite; 
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .icon {
+      font-size: 40px;
+      color: #ffb6c1;
+      margin-bottom: 10px;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 28px;
+      color: #555;
+      margin: 15px 0 10px;
+    }
+
+    p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    a {
+      display: block;
+      background: linear-gradient(135deg, #f8d1dc, #c6e2e9);
+      color: #555;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      margin: 10px 0;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    a:hover {
+      background: linear-gradient(135deg, #c6e2e9, #fef6e4);
+      transform: translateY(-4px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .special-button {
+      background: linear-gradient(135deg, #ffb6c1, #ffd6e0);
+      color: #555;
+      font-weight: 600;
+      border: 2px solid #fff;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .special-button:hover {
+      background: linear-gradient(135deg, #ffd6e0, #f8d1dc);
+      transform: scale(1.05);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="imagen1.jpg"Avatar" class="avatar">
+    <h1>Daniela Batistoni</h1>
+    <p>Profesional | Contactame abajo 💌</p>
+
+    <a href="https://instagram.com">Instagram</a>
+    <a href="mailto:correo@example.com">Email</a>
+    <a href="https://linkedin.com">LinkedIn</a>
+    <a href="https://portfolio.com">Portfolio</a>
+    <a href="https://wa.me/">WhatsApp</a>
+    <a href="#" class="special-button">📅 Reservar reunión</a>
+  </div>
+</body>
+</html>
