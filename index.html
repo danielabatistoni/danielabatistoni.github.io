@@ -1,129 +1,594 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lic. Daniela Batistoni</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Poppins', sans-serif;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(45deg, #f8d1dc, #c6e2e9, #d3f8e2, #fef6e4, #e0bbe4);
-      background-size: 400% 400%;
-      animation: gradientShift 20s ease infinite;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniela Batistoni — Psicóloga | Ansiedad y burnout en profesionales tech</title>
+<meta name="description" content="Psicóloga (M.N. 34.492) con más de 24 años de trayectoria clínica, especializada en ansiedad, estrés y burnout en profesionales, líderes y personas exigentes. Sesiones online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #F1EADA;
+    --cream-light: #FAF7EF;
+    --ink: #26201A;
+    --ink-soft: #4A4136;
+    --gold: #A9843B;
+    --gold-deep: #7C5F26;
+    --wine: #6B2737;
+    --wine-deep: #501D2A;
+    --sage: #7C8268;
+    --line: rgba(38,32,26,0.14);
+    --serif: 'Fraunces', serif;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
 
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color: inherit; text-decoration: none; }
+  ul{ list-style:none; }
+  section{ padding: 96px 8vw; }
+  @media (max-width: 720px){ section{ padding: 64px 6vw; } }
 
-    .container {
-      background: rgba(255, 255, 255, 0.6);
-      backdrop-filter: blur(12px);
-      border-radius: 20px;
-      padding: 40px;
-      text-align: center;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-      width: 90%;
-      max-width: 400px;
-      /*animation: floaty 4s ease-in-out infinite; */
-      animation: ease-in-out infinite; 
-    }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 22px; height:1px;
+    background: var(--gold-deep);
+    display:inline-block;
+  }
 
-    @keyframes floaty {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
+  h1, h2, h3{
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
 
-    .icon {
-      font-size: 40px;
-      color: #ffb6c1;
-      margin-bottom: 10px;
-      animation: pulse 3s ease-in-out infinite;
-    }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 15px 26px;
+    border-radius: 2px;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space: nowrap;
+  }
+  .btn-primary{
+    background: var(--wine);
+    color: var(--cream-light);
+  }
+  .btn-primary:hover{ background: var(--wine-deep); transform: translateY(-1px); }
+  .btn-ghost{
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+  .btn-ghost:hover{ border-color: var(--gold-deep); color: var(--gold-deep); }
 
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 0.9; }
-      50% { transform: scale(1.1); opacity: 1; }
-    }
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(241,234,218,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 20px 8vw;
+    max-width: 1400px; margin: 0 auto;
+  }
+  .brand{
+    font-family: var(--mono);
+    font-size: 0.86rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .brand span{ color: var(--gold-deep); }
+  .nav-links{
+    display:flex; gap: 34px;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .nav-links a{ position:relative; }
+  .nav-links a:hover{ color: var(--ink); }
+  .nav-cta{ display:flex; }
+  .burger{ display:none; }
+  @media (max-width: 900px){
+    .nav-links{ display:none; }
+    .nav-cta .btn span.long{ display:none; }
+  }
 
-    .avatar {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #fff;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
+  /* ---------- HERO ---------- */
+  .hero{
+    padding-top: 90px;
+    padding-bottom: 40px;
+    max-width: 1400px; margin: 0 auto;
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 60px;
+    align-items:center;
+  }
+  @media (max-width: 900px){ .hero{ grid-template-columns: 1fr; padding-top: 56px; } }
 
-    h1 {
-      font-family: 'Pacifico', cursive;
-      font-size: 28px;
-      color: #555;
-      margin: 15px 0 10px;
-    }
+  .hero h1{
+    font-size: clamp(2.3rem, 4.2vw, 3.5rem);
+    line-height: 1.08;
+    max-width: 14ch;
+  }
+  .hero h1 em{
+    font-style: italic;
+    color: var(--wine);
+  }
+  .hero p.lede{
+    margin-top: 26px;
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+  }
+  .hero-actions{
+    margin-top: 36px;
+    display:flex; gap: 18px; flex-wrap: wrap;
+    align-items:center;
+  }
 
-    p {
-      color: #666;
-      font-size: 14px;
-      margin-bottom: 25px;
-    }
+  .hero-visual{
+    position:relative;
+  }
+  .signal-card{
+    background: var(--cream-light);
+    border: 1px solid var(--line);
+    padding: 30px 26px 22px;
+  }
+  .signal-label{
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sage);
+    display:flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .signal-caption{
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    display:flex;
+    justify-content: space-between;
+  }
+  #wave{ width:100%; height:auto; overflow:visible; }
+  .wave-path{
+    fill:none;
+    stroke: var(--gold);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: draw 2.4s ease-out forwards .3s;
+  }
+  .wave-path.calm{ stroke: var(--wine); }
+  @keyframes draw{ to{ stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce){
+    .wave-path{ animation: none; stroke-dashoffset: 0; }
+  }
 
-    a {
-      display: block;
-      background: linear-gradient(135deg, #f8d1dc, #c6e2e9);
-      color: #555;
-      text-decoration: none;
-      padding: 12px 20px;
-      border-radius: 12px;
-      margin: 10px 0;
-      transition: all 0.3s ease;
-      font-weight: 500;
-    }
+  /* ---------- TRUST STRIP ---------- */
+  .trust{
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 22px 8vw;
+    background: var(--cream-light);
+  }
+  .trust-inner{
+    max-width: 1400px; margin:0 auto;
+    display:flex; flex-wrap:wrap; gap: 10px 34px;
+    align-items:center; justify-content:center;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-align:center;
+  }
+  .trust-inner .dim{ color: var(--sage); }
 
-    a:hover {
-      background: linear-gradient(135deg, #c6e2e9, #fef6e4);
-      transform: translateY(-4px);
-      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-    }
+  /* ---------- SECTION HEAD ---------- */
+  .section-head{ max-width: 640px; margin-bottom: 56px; }
+  .section-head h2{ font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height:1.15; }
 
-    .special-button {
-      background: linear-gradient(135deg, #ffb6c1, #ffd6e0);
-      color: #555;
-      font-weight: 600;
-      border: 2px solid #fff;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-    }
+  /* ---------- PARA QUIEN ---------- */
+  .split{
+    max-width: 1400px; margin: 0 auto;
+    display:grid; grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 860px){ .split{ grid-template-columns: 1fr; } }
+  .split-col{ padding: 40px 38px; }
+  .split-col + .split-col{ border-left: 1px solid var(--line); }
+  @media (max-width: 860px){ .split-col + .split-col{ border-left:none; border-top:1px solid var(--line); } }
+  .split-col h3{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    margin-bottom: 22px;
+    color: var(--ink-soft);
+  }
+  .split-col.outcome h3{ color: var(--wine); }
+  .split-col li{
+    display:flex; gap: 14px;
+    padding: 13px 0;
+    border-top: 1px solid var(--line);
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+  .split-col li:first-of-type{ border-top:none; }
+  .split-col li::before{
+    content: "—";
+    color: var(--gold);
+    flex-shrink:0;
+  }
+  .split-col.outcome li::before{ content:"→"; color: var(--wine); }
 
-    .special-button:hover {
-      background: linear-gradient(135deg, #ffd6e0, #f8d1dc);
-      transform: scale(1.05);
-      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
-    }
-  </style>
+  /* ---------- SOBRE MI ---------- */
+  .about{
+    max-width: 1400px; margin: 0 auto;
+    display:grid; grid-template-columns: 0.8fr 1.2fr;
+    gap: 64px; align-items:start;
+  }
+  @media (max-width: 860px){ .about{ grid-template-columns:1fr; } }
+/*  .portrait{
+    aspect-ratio: 4/5;
+    background: linear-gradient(160deg, var(--gold) 0%, var(--gold-deep) 100%);
+    display:flex; align-items:center; justify-content:center;
+    position: relative;
+    overflow:hidden;
+  }*/
+  .portrait span{
+    font-family: var(--serif);
+    font-size: 5.5rem;
+    color: var(--cream-light);
+    opacity: .92;
+  }
+
+  .portrait img {
+    max-width: 100%;
+    height: auto;
+    display: block; /* Removes unwanted bottom whitespace */
+  }
+
+  .portrait small{
+    position:absolute; bottom: 16px; left:16px;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    color: var(--cream-light);
+    letter-spacing:.05em;
+    opacity:.85;
+  }
+  .about-body p{ color: var(--ink-soft); margin-bottom: 18px; max-width: 62ch; }
+  .quote{
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--ink);
+    border-left: 2px solid var(--wine);
+    padding-left: 22px;
+    margin: 28px 0 30px;
+    max-width: 52ch;
+  }
+  .credentials{
+    display:flex; flex-wrap:wrap; gap: 10px 0;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+  .credentials li{
+    padding: 4px 0;
+    width: 100%;
+    display:flex; gap:10px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px; padding-bottom:12px;
+  }
+  .credentials li:first-child{ border-top:none; }
+  .credentials strong{ color: var(--ink); font-weight:500; min-width: 3.2em; }
+
+  /* ---------- COMO TRABAJO ---------- */
+  .steps{
+    max-width: 1400px; margin:0 auto;
+    display:grid; grid-template-columns: repeat(3,1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 860px){ .steps{ grid-template-columns:1fr; } }
+  .step{
+    padding: 34px 30px;
+    border-left: 1px solid var(--line);
+    position:relative;
+  }
+  .step:first-child{ border-left:none; }
+  @media (max-width: 860px){ .step{ border-left:none !important; border-top:1px solid var(--line); } .step:first-child{ border-top:none; } }
+  .step .num{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--gold-deep);
+    margin-bottom: 16px;
+    display:block;
+  }
+  .step h3{ font-size: 1.2rem; margin-bottom: 10px; font-weight:500; }
+  .step p{ color: var(--ink-soft); font-size: 0.96rem; }
+
+  /* ---------- TESTIMONIOS ---------- */
+  .testi-wrap{ max-width: 1400px; margin:0 auto; }
+  .testi-grid{
+    display:grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 780px){ .testi-grid{ grid-template-columns:1fr; } }
+  .testi{
+    background: var(--cream-light);
+    padding: 34px 32px;
+  }
+  .testi p{
+    font-family: var(--serif);
+    font-size: 1.12rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .testi .who{
+    margin-top: 18px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sage);
+  }
+  .testi-link{ margin-top: 30px; display:inline-block; font-family: var(--mono); font-size:0.8rem; color: var(--gold-deep); border-bottom:1px solid var(--gold-deep); }
+
+  /* ---------- CTA FINAL ---------- */
+  .cta-final{
+    background: var(--ink);
+    color: var(--cream-light);
+    text-align:center;
+  }
+  .cta-final .eyebrow{ color: var(--gold); justify-content:center; }
+  .cta-final .eyebrow::before{ background: var(--gold); }
+  .cta-final h2{
+    color: var(--cream-light);
+    font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+    max-width: 20ch; margin: 0 auto 22px;
+  }
+  .cta-final p{ color: rgba(250,247,239,0.7); max-width: 50ch; margin: 0 auto 36px; }
+  .cta-final .btn-primary{ background: var(--gold); color: var(--ink); }
+  .cta-final .btn-primary:hover{ background: #c29c4c; }
+  .cta-final .btn-ghost{ border-color: rgba(250,247,239,0.3); color: rgba(250,247,239,0.85); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding: 40px 8vw;
+    border-top: 1px solid var(--line);
+  }
+  .foot-inner{
+    max-width: 1400px; margin:0 auto;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap: wrap; gap: 16px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+  }
+  .foot-links{ display:flex; gap: 22px; }
+  .foot-links a:hover{ color: var(--gold-deep); }
+</style>
 </head>
 <body>
-  <div class="container">
-    <img src="./images/imagen1.jpg" Avatar" class="avatar">
-    <h1>Daniela Batistoni</h1>
-    <p>Psicóloga & Consteladora. Acompaño procesos de sanación emocional y transformación personal. Sesiones online, talleres y recursos gratuitos.</p>
 
-    <a href="https://instagram.com/psicologadanielabatistoni" target="_blank">Instagram</a>
-    <a href="https://www.tiktok.com/@psicologadanibatistoni" target="_blank">TikTok</a>
-    <a href="https://www.linkedin.com/in/daniela-batistoni-27209427/" target="_blank">LinkedIn</a>
-    <a href="mailto:danielabatistoni@gmail.com" target="_blank">Mail</a>
-    <a href="https://api.whatsapp.com/send?phone=5491130645445" target="_blank">WhatsApp</a>
-    <a href="https://maps.app.goo.gl/PA6T7P7NzHUvGL1o6" target="_blank">Los pacientes dicen...</a>
-    
-    <!-- <a href="#" class="special-button">📅 Reservar reunión</a>-->
+<header>
+  <nav>
+    <a class="brand" href="#top">DANIELA <span>BATISTONI</span></a>
+    <div class="nav-links">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#para-quien">Para quién es</a>
+      <a href="#como-trabajo">Cómo trabajo</a>
+      <a href="#testimonios">Testimonios</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5491130645445" target="_blank" rel="noopener">
+        <span class="long">Agendar por</span> WhatsApp
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-bottom:0;">
+    <div class="hero-copy">
+      <p class="eyebrow">Psicóloga · M.N. 34.492</p>
+      <h1>Alto rendimiento <em>no</em> tiene por qué convivir con ansiedad crónica.</h1>
+      <p class="lede">Acompaño a profesionales, líderes y personas exigentes a resolver la ansiedad, el estrés sostenido y el burnout que el alto desempeño suele dejar en el camino. Sesiones online, con base clínica y +24 años de experiencia.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5491130645445" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+        <a class="btn btn-ghost" href="#para-quien">Ver si es para vos ↓</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="signal-card">
+        <div class="signal-label"><span>Carga percibida</span><span>+24 años de práctica clínica</span></div>
+        <svg id="wave" viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg">
+          <path class="wave-path" d="M0,60 L20,40 L36,95 L52,25 L68,110 L84,45 L100,100 L116,55 L132,90 L150,70 L170,80 L195,72 L220,78" />
+          <path class="wave-path calm" d="M220,78 C 260,74 300,70 340,72 C 380,74 420,72 460,73" style="animation-delay:1.4s;" />
+        </svg>
+        <div class="signal-caption"><span>Síntomas sin nombrar</span><span>Proceso terapéutico sostenido</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust">
+    <div class="trust-inner">
+      <span>+24 años de experiencia clínica</span>
+      <span class="dim">·</span>
+      <span>Psicóloga · M.N. 34.492</span>
+      <span class="dim">·</span>
+      <span>Sesiones online</span>
+    </div>
   </div>
+
+  <!-- PARA QUIEN -->
+  <section id="para-quien">
+    <div class="section-head">
+      <p class="eyebrow">Para quién es esto</p>
+      <h2>Trabajo con profesionales que piensan en sistemas y sienten en silencio.</h2>
+    </div>
+    <div class="split">
+      <div class="split-col">
+        <h3>Lo que quizás estés viviendo</h3>
+        <ul>
+          <li>Ansiedad que no cede aunque "todo esté bien en el trabajo"</li>
+          <li>Dificultad para desconectar, incluso de vacaciones</li>
+          <li>Cansancio que el descanso ya no resuelve</li>
+          <li>Irritabilidad o desconexión con las personas cercanas</li>
+          <li>La sensación de rendir por inercia, no por convicción</li>
+        </ul>
+      </div>
+      <div class="split-col outcome">
+        <h3>Hacia dónde podemos ir</h3>
+        <ul>
+          <li>Entender qué dispara tu ansiedad y cómo regularla en el momento</li>
+          <li>Recuperar la capacidad de parar sin culpa</li>
+          <li>Sostener el alto desempeño sin pagarlo con tu salud</li>
+          <li>Reconstruir vínculos que el agotamiento fue dejando de lado</li>
+          <li>Volver a elegir tu forma de trabajar, no solo tolerarla</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MI -->
+  <section id="sobre-mi">
+    <div class="about">
+      <div class="portrait">
+	<img src="images/bio.jpg" alt="Foto de perfil"> 
+      </div>
+      <div class="about-body">
+        <p class="eyebrow">Sobre mí</p>
+        <h2 style="font-size:1.9rem; margin-bottom:20px;">Daniela Batistoni</h2>
+        <p>Soy psicóloga con más de 24 años de trayectoria clínica. Hoy dedico mi consulta a un perfil específico de paciente: profesionales, líderes y personas exigentes que llegan a terapia después de haber intentado resolver la ansiedad y el agotamiento solos, a fuerza de organización y voluntad.</p>
+        <p>Mi trabajo parte de un supuesto simple: quien piensa con rigor merece un proceso terapéutico igual de riguroso. Nada de fórmulas genéricas — un abordaje clínico, sostenido en el tiempo, pensado para personas que necesitan entender el "por qué" antes de confiar en el "cómo".</p>
+        <div class="quote">"No vengo a bajarte el ritmo. Vengo a que ese ritmo deje de costarte la salud."</div>
+        <ul class="credentials">
+          <li><strong>+24 años</strong> Ejercicio clínico continuo en salud mental</li>
+          <li><strong>Foco</strong> Ansiedad, estrés y burnout en profesionales, líderes y personas exigentes</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO TRABAJO -->
+  <section id="como-trabajo" style="padding-bottom:96px;">
+    <div class="section-head" style="margin-bottom:0;">
+      <p class="eyebrow">Cómo trabajo</p>
+      <h2>Un proceso claro, de principio a fin.</h2>
+    </div>
+    <div class="steps" style="margin-top:56px;">
+      <div class="step">
+        <span class="num">01 — Primera consulta</span>
+        <h3>Diagnóstico clínico</h3>
+        <p>Relevamos tu historia, tus síntomas actuales y qué está en juego hoy en tu vida laboral y personal. Sin protocolos genéricos.</p>
+      </div>
+      <div class="step">
+        <span class="num">02 — Plan de trabajo</span>
+        <h3>Estrategia personalizada</h3>
+        <p>Definimos objetivos concretos y un encuadre de sesiones acorde a tu ritmo real, no a un modelo estándar.</p>
+      </div>
+      <div class="step">
+        <span class="num">03 — Proceso sostenido</span>
+        <h3>Seguimiento y ajuste</h3>
+        <p>Sesiones online periódicas, con revisión continua de avances. El proceso se ajusta a medida que cambian tus síntomas y tu contexto.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="testimonios" style="background:var(--cream-light); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="testi-wrap">
+      <div class="section-head">
+        <p class="eyebrow">Lo que dicen los pacientes</p>
+        <h2>Resultados, no promesas.</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi">
+          <p>"Reemplazar por una reseña real de Google o de un paciente (con su consentimiento explícito)."</p>
+          <div class="who">— Paciente, reseña de Google</div>
+        </div>
+        <div class="testi">
+          <p>"Segundo espacio para otra reseña real. Podés traer 2 a 4 testimonios breves y los acomodamos acá."</p>
+          <div class="who">— Paciente, reseña de Google</div>
+        </div>
+      </div>
+      <a class="testi-link" href="https://maps.app.goo.gl/PA6T7P7NzHUvGL1o6" target="_blank" rel="noopener">Ver todas las reseñas en Google →</a>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final">
+    <p class="eyebrow">Siguiente paso</p>
+    <h2>El primer paso es una conversación, no un compromiso.</h2>
+    <p>Escribime y coordinamos una primera consulta para entender tu situación y ver si mi forma de trabajar es la que necesitás hoy.</p>
+    <div class="hero-actions" style="justify-content:center;">
+      <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5491130645445" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+      <a class="btn btn-ghost" href="mailto:contacto@danielabatistoni.com.ar">Escribir un email</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span>© <span id="year"></span> Daniela Batistoni — Psicóloga · M.N. 34.492</span>
+    <div class="foot-links">
+      <a href="https://instagram.com/psicologadanielabatistoni" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@psicologadanibatistoni" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.linkedin.com/in/daniela-batistoni-27209427/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
 </body>
 </html>
