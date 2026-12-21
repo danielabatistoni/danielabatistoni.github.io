@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lic. Daniela Batistoni · Psicóloga clínica online para profesionales y directivos</title>
-<meta name="description" content="Psicóloga clínica (M.N. 34.492) con más de 24 años de experiencia. Psicoterapia individual online para profesionales, gerentes y directivos con ansiedad, burnout y autoexigencia. Enfoque cognitivo-conductual.">
+<meta name="description" content="Psicóloga clínica (M.N. 34.492) con más de 24 años de experiencia. Psicoterapia individual online para profesionales, gerentes y directivos con ansiedad, burnout y autoexigencia. Abordaje integrativo con herramientas de la terapia cognitivo-conductual.">
 <link rel="canonical" href="https://danielabatistoni.com.ar/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://danielabatistoni.com.ar/">
 <meta property="og:title" content="Lic. Daniela Batistoni · Psicóloga clínica online para profesionales y directivos">
-<meta property="og:description" content="Psicóloga clínica (M.N. 34.492) con más de 24 años de experiencia. Psicoterapia individual online para profesionales, gerentes y directivos con ansiedad, burnout y autoexigencia. Enfoque cognitivo-conductual.">
+<meta property="og:description" content="Psicóloga clínica (M.N. 34.492) con más de 24 años de experiencia. Psicoterapia individual online para profesionales, gerentes y directivos con ansiedad, burnout y autoexigencia. Abordaje integrativo con herramientas de la terapia cognitivo-conductual.">
 <meta property="og:image" content="https://danielabatistoni.com.ar/images/bio.jpg">
 <meta name="theme-color" content="#F1EADA">
 <script type="application/ld+json">
@@ -157,6 +157,7 @@
   ]
 }
 </script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%236B2537'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23F1EADA'%3EDB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -335,6 +336,10 @@
     display:flex;
     justify-content: space-between;
   }
+  .steps-mini{ list-style:none; margin:6px 0 0; padding:0; }
+  .steps-mini li{ display:flex; gap:16px; align-items:baseline; padding:14px 0; border-top:1px solid var(--line); font-size:1.02rem; color: var(--ink); }
+  .steps-mini li:first-child{ border-top:none; }
+  .steps-mini b{ font-family: var(--mono); font-weight:500; font-size:.78rem; color: var(--gold-deep); }
   #wave{ width:100%; height:auto; overflow:visible; }
   .wave-path{
     fill:none;
@@ -572,7 +577,8 @@
   /* ---------- WHATSAPP FLOTANTE (móvil) ---------- */
   .wa-float{ display:none; }
   @media (max-width: 720px){
-    .wa-float{ display:flex; position:fixed; left:16px; right:16px; bottom:16px; z-index:60; justify-content:center; box-shadow: 0 6px 20px rgba(38,32,26,.25); }
+    .wa-float{ display:flex; opacity:0; pointer-events:none; transform:translateY(20px); transition:opacity .25s, transform .25s; position:fixed; left:16px; right:16px; bottom:16px; z-index:60; justify-content:center; box-shadow: 0 6px 20px rgba(38,32,26,.25); }
+    .wa-float.show{ opacity:1; pointer-events:auto; transform:none; }
     footer{ padding-bottom: 96px; }
   }
 </style>
@@ -613,12 +619,12 @@
 
     <div class="hero-visual">
       <div class="signal-card">
-        <div class="signal-label"><span>Carga percibida</span><span>+24 años de práctica clínica</span></div>
-        <svg id="wave" viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg">
-          <path class="wave-path" d="M0,60 L20,40 L36,95 L52,25 L68,110 L84,45 L100,100 L116,55 L132,90 L150,70 L170,80 L195,72 L220,78" />
-          <path class="wave-path calm" d="M220,78 C 260,74 300,70 340,72 C 380,74 420,72 460,73" style="animation-delay:1.4s;" />
-        </svg>
-        <div class="signal-caption"><span>Síntomas sin nombrar</span><span>Proceso terapéutico sostenido</span></div>
+        <div class="signal-label"><span>Cómo empezar</span><span>Online · desde cualquier país</span></div>
+        <ol class="steps-mini">
+          <li><b>01</b><span>Escribe <strong>CONSULTA</strong> por WhatsApp.</span></li>
+          <li><b>02</b><span>Te hago tres preguntas breves.</span></li>
+          <li><b>03</b><span>Te propongo horarios para la primera consulta.</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -721,15 +727,10 @@
   </p>
   
   <h2 style="font-family: 'Fraunces', serif; font-size: clamp(28px, 4vw, 40px); color: #4A1E2B; margin-bottom: 24px;">
-    Lo que cuentan quienes ya hicieron el proceso.
+    Opiniones en Google
   </h2>
+  <p style="font-size:17px; color:#5A4E42; margin:0 auto 24px; max-width:52ch;">Lee lo que cuentan pacientes que ya hicieron el proceso conmigo.</p>
 
-  <div style="display: inline-flex; align-items: center; gap: 10px; background-color: #FFFFFF; border: 1px solid #E8DCC8; border-radius: 100px; padding: 14px 28px; margin-bottom: 28px;">
-    <span style="color: #C9A961; font-size: 18px; letter-spacing: 2px;">★★★★★</span>
-    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #4A1E2B; font-weight: 600;">
-      Opiniones publicadas en Google
-    </span>
-  </div>
 
   <div>
     <a href="https://maps.app.goo.gl/PA6T7P7NzHUvGL1o6" 
@@ -785,6 +786,11 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+  (function(){
+    var f=document.querySelector('.wa-float'), h=document.querySelector('.hero-actions');
+    if(!f||!h||!('IntersectionObserver' in window)){ if(f) f.classList.add('show'); return; }
+    new IntersectionObserver(function(e){ f.classList.toggle('show', !e[0].isIntersecting && e[0].boundingClientRect.top<0); }).observe(h);
+  })();
 </script>
 
 </body>
